@@ -15,8 +15,8 @@ export const firebaseConfig = {
 };
 
 export const isFirebaseConfigured = Boolean(
-  firebaseConfig.apiKey && 
-  firebaseConfig.apiKey !== "YOUR_API_KEY" && 
+  firebaseConfig.apiKey &&
+  firebaseConfig.apiKey !== "YOUR_API_KEY" &&
   firebaseConfig.databaseURL &&
   !firebaseConfig.databaseURL.includes("YOUR_PROJECT_ID")
 );

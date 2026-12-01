@@ -3,6 +3,7 @@ export default {
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
+    "./app/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
@@ -10,8 +11,13 @@ export default {
         'pulse-border': 'pulse-border 1.5s ease-in-out infinite',
         'fade-in': 'fadeIn 0.4s ease-out',
         'slide-in': 'slideIn 0.3s ease-out',
+        'marquee': 'marquee 30s linear infinite',
       },
       keyframes: {
+        marquee: {
+          '0%': { transform: 'translateX(100%)' },
+          '100%': { transform: 'translateX(-100%)' },
+        },
         'pulse-border': {
           '0%, 100%': { boxShadow: '0 0 0 0 rgba(239, 68, 68, 0.7)' },
           '50%': { boxShadow: '0 0 0 8px rgba(239, 68, 68, 0)' },
