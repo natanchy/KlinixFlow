@@ -211,9 +211,6 @@ export default function LoginPage() {
                     <p className="text-[11px] text-slate-400 mt-0.5 truncate">
                       {role.subtitle}
                     </p>
-                    <span className="inline-block mt-2 text-[10px] font-mono text-slate-400 bg-slate-800 px-2 py-0.5 rounded border border-slate-700/60">
-                      user: {role.user}
-                    </span>
                   </div>
                 </button>
               );
