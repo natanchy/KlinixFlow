@@ -207,23 +207,22 @@ export default function ReceptionPage() {
   }, [queues, polyFilter, statusFilter]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#FFFDF6] text-[#1C2418] flex flex-col">
       {/* Navbar */}
-      <header className="sticky top-0 z-40 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 h-16">
+      <header className="sticky top-0 z-40 bg-[#FFFDF6] border-b border-[#A0C878]/45 h-14">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Link href="/" className="flex items-center gap-2">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-teal-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-teal-500/20">
-                <Activity size={18} className="text-white" strokeWidth={2.5} />
+            <Link href="/" className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-md bg-[#A0C878] flex items-center justify-center">
+                <Activity size={15} className="text-[#1C2418]" strokeWidth={2.25} />
               </div>
-              <div>
-                <span className="font-extrabold text-lg text-white">Klinix</span>
-                <span className="font-extrabold text-lg bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">Flow</span>
-              </div>
+              <span className="font-semibold text-base text-[#1C2418] tracking-tight">
+                KlinixFlow
+              </span>
             </Link>
-            <span className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20 ml-2">
-              <ClipboardList size={12} />
-              Meja Resepsionis & Pendaftaran
+            <span className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium bg-[#FFFDF6] text-[#5A6553] border border-[#A0C878]/45 ml-1">
+              <ClipboardList size={12} className="text-teal-400" />
+              Meja Resepsionis &amp; Pendaftaran
             </span>
           </div>
 
@@ -231,21 +230,21 @@ export default function ReceptionPage() {
             <Link
               href="/display"
               target="_blank"
-              className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center gap-1.5"
+              className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#DDEB9D]/55 hover:bg-[#DDEB9D]/60 text-[#374430] border border-[#A0C878]/50 flex items-center gap-1.5"
             >
               <Tv size={14} className="text-amber-400" />
               <span className="hidden sm:inline">Buka Display TV</span>
             </Link>
             <Link
               href="/admin"
-              className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 flex items-center gap-1.5"
+              className="text-xs font-semibold px-3 py-1.5 rounded-xl bg-[#DDEB9D]/55 hover:bg-[#DDEB9D]/60 text-[#374430] border border-[#A0C878]/50 flex items-center gap-1.5"
             >
               <Activity size={14} className="text-purple-400" />
               <span className="hidden sm:inline">Analytics</span>
             </Link>
             <Link
               href="/login"
-              className="text-xs font-semibold p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-500/10 border border-slate-800 transition-colors"
+              className="text-xs font-semibold p-2 rounded-xl text-[#5A6553] hover:text-red-400 hover:bg-red-500/10 border border-[#A0C878]/45 transition-colors"
               title="Keluar"
             >
               <LogOut size={16} />
@@ -258,52 +257,52 @@ export default function ReceptionPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex-1 w-full grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Left Column: Registration Form (5 Cols) */}
         <div className="lg:col-span-5 space-y-6">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl relative">
+          <div className="bg-[#FFFDF6] border border-[#A0C878]/45 rounded-3xl p-6 shadow-xl relative">
             <div className="flex items-center justify-between mb-5">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                <div className="p-2 rounded-xl bg-[#A0C878]/10 text-teal-400 border border-teal-500/20">
                   <UserPlus size={20} />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-white">Pendaftaran Pasien</h2>
-                  <p className="text-xs text-slate-400">Triase IGD & Cetak Tiket Antrean</p>
+                  <h2 className="text-lg font-bold text-[#1C2418]">Pendaftaran Pasien</h2>
+                  <p className="text-xs text-[#5A6553]">Triase IGD & Cetak Tiket Antrean</p>
                 </div>
               </div>
             </div>
 
             {/* Patient Lookup Search Bar */}
             <div className="mb-5 relative">
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+              <label className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-2">
                 Pencarian Pasien Lama (No. RM / NIK / Nama)
               </label>
               <div className="relative">
-                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                <Search size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7462]" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Ketik nama atau No. RM (mis: RM-2026-001)..."
-                  className="w-full pl-10 pr-4 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-500"
+                  className="w-full pl-10 pr-4 py-2.5 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-sm text-[#1C2418] placeholder-slate-500 focus:outline-none focus:border-teal-500"
                 />
               </div>
 
               {/* Search Dropdown Results */}
               {searchResults.length > 0 && (
-                <div className="absolute left-0 right-0 top-full mt-1.5 z-20 bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-slate-700">
+                <div className="absolute left-0 right-0 top-full mt-1.5 z-20 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-2xl shadow-2xl max-h-56 overflow-y-auto divide-y divide-slate-700">
                   {searchResults.map((p) => (
                     <button
                       key={p.id}
                       type="button"
                       onClick={() => handleSelectPatient(p)}
-                      className="w-full p-3 text-left hover:bg-slate-700/80 transition-colors flex items-center justify-between"
+                      className="w-full p-3 text-left hover:bg-[#DDEB9D]/60 transition-colors flex items-center justify-between"
                     >
                       <div>
-                        <p className="text-xs font-bold text-white">{p.full_name}</p>
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-xs font-bold text-[#1C2418]">{p.full_name}</p>
+                        <p className="text-[11px] text-[#5A6553]">
                           NIK: {p.nik} · Tgl Lahir: {p.birth_date}
                         </p>
                       </div>
-                      <span className="text-[10px] font-mono font-bold bg-teal-500/20 text-teal-300 border border-teal-500/30 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-mono font-bold bg-[#A0C878]/20 text-teal-300 border border-teal-500/30 px-2 py-0.5 rounded">
                         {p.medical_record_number}
                       </span>
                     </button>
@@ -324,7 +323,7 @@ export default function ReceptionPage() {
                   <button
                     type="button"
                     onClick={handleClearSelectedPatient}
-                    className="text-slate-400 hover:text-red-400 p-1 rounded"
+                    className="text-[#5A6553] hover:text-red-400 p-1 rounded"
                     title="Hapus seleksi / Pasien baru"
                   >
                     <X size={14} />
@@ -336,7 +335,7 @@ export default function ReceptionPage() {
             {/* Registration Form */}
             <form onSubmit={handleRegisterPatient} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-1.5">
                   Nama Lengkap Pasien *
                 </label>
                 <input
@@ -345,13 +344,13 @@ export default function ReceptionPage() {
                   value={formData.fullName}
                   onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                   placeholder="Contoh: Budi Santoso"
-                  className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-500"
+                  className="w-full px-3.5 py-2.5 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-sm text-[#1C2418] placeholder-slate-500 focus:outline-none focus:border-teal-500"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-1.5">
                     NIK KTP
                   </label>
                   <input
@@ -359,11 +358,11 @@ export default function ReceptionPage() {
                     value={formData.nik}
                     onChange={(e) => setFormData({ ...formData, nik: e.target.value })}
                     placeholder="16 digit NIK"
-                    className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-500"
+                    className="w-full px-3.5 py-2.5 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-sm text-[#1C2418] placeholder-slate-500 focus:outline-none focus:border-teal-500"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-1.5">
                     No. Handphone
                   </label>
                   <input
@@ -371,14 +370,14 @@ export default function ReceptionPage() {
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     placeholder="08123xxxxxxx"
-                    className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-500"
+                    className="w-full px-3.5 py-2.5 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-sm text-[#1C2418] placeholder-slate-500 focus:outline-none focus:border-teal-500"
                   />
                 </div>
               </div>
 
               {/* Triage Priority Selector */}
               <div>
-                <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-2">
                   Tingkat Prioritas (Triase)
                 </label>
                 <div className="grid grid-cols-2 gap-3">
@@ -387,15 +386,15 @@ export default function ReceptionPage() {
                     onClick={() => setFormData({ ...formData, priority: 'REGULER' })}
                     className={`p-3 rounded-xl border text-left transition-all ${
                       formData.priority === 'REGULER'
-                        ? 'bg-teal-500/15 border-teal-500 text-teal-300 font-bold'
-                        : 'bg-slate-800 border-slate-700 text-slate-400'
+                        ? 'bg-[#A0C878]/15 border-teal-500 text-teal-300 font-bold'
+                        : 'bg-[#DDEB9D]/55 border-[#A0C878]/50 text-[#5A6553]'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs">
                       <span className="w-2 h-2 rounded-full bg-teal-400" />
                       Pasien Reguler
                     </div>
-                    <p className="text-[10px] text-slate-500 mt-1">Antrean urut standar (FIFO)</p>
+                    <p className="text-[10px] text-[#6B7462] mt-1">Antrean urut standar (FIFO)</p>
                   </button>
 
                   <button
@@ -404,7 +403,7 @@ export default function ReceptionPage() {
                     className={`p-3 rounded-xl border text-left transition-all ${
                       formData.priority === 'IGD'
                         ? 'bg-red-500/20 border-red-500 text-red-300 font-bold shadow-lg shadow-red-500/10'
-                        : 'bg-slate-800 border-slate-700 text-slate-400'
+                        : 'bg-[#DDEB9D]/55 border-[#A0C878]/50 text-[#5A6553]'
                     }`}
                   >
                     <div className="flex items-center gap-1.5 text-xs text-red-400">
@@ -418,7 +417,7 @@ export default function ReceptionPage() {
 
               {/* Polyclinic Destination */}
               <div>
-                <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+                <label className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-2">
                   Tujuan Poliklinik
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -436,8 +435,8 @@ export default function ReceptionPage() {
                         formData.polyclinic === p.id
                           ? p.id === 'IGD'
                             ? 'bg-red-500/20 border-red-500 text-red-300'
-                            : 'bg-teal-500/20 border-teal-500 text-teal-300'
-                          : 'bg-slate-800 border-slate-700 text-slate-400 hover:border-slate-600'
+                            : 'bg-[#A0C878]/20 border-teal-500 text-teal-300'
+                          : 'bg-[#DDEB9D]/55 border-[#A0C878]/50 text-[#5A6553] hover:border-slate-600'
                       }`}
                     >
                       <p.icon size={16} />
@@ -449,7 +448,7 @@ export default function ReceptionPage() {
 
               {/* Complaint */}
               <div>
-                <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-1.5">
+                <label className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-1.5">
                   Keluhan Pasien *
                 </label>
                 <textarea
@@ -458,13 +457,13 @@ export default function ReceptionPage() {
                   value={formData.complaint}
                   onChange={(e) => setFormData({ ...formData, complaint: e.target.value })}
                   placeholder="Keluhan utama yang dirasakan pasien..."
-                  className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-teal-500 resize-none"
+                  className="w-full px-3.5 py-2.5 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-sm text-[#1C2418] placeholder-slate-500 focus:outline-none focus:border-teal-500 resize-none"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-white font-bold rounded-xl transition-all shadow-lg shadow-teal-500/20 text-sm flex items-center justify-center gap-2"
+                className="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-[#1C2418] font-bold rounded-xl transition-all shadow-lg shadow-teal-500/20 text-sm flex items-center justify-center gap-2"
               >
                 <Plus size={16} />
                 Daftarkan & Cetak Tiket Thermal
@@ -475,15 +474,15 @@ export default function ReceptionPage() {
 
         {/* Right Column: Queue Monitoring & Cashier Table (7 Cols) */}
         <div className="lg:col-span-7 space-y-6">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+          <div className="bg-[#FFFDF6] border border-[#A0C878]/45 rounded-3xl p-6 shadow-xl">
             {/* Header with Filters */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
+                <h2 className="text-lg font-bold text-[#1C2418] flex items-center gap-2">
                   <Users size={18} className="text-teal-400" />
                   Antrean Pasien Hari Ini
                 </h2>
-                <p className="text-xs text-slate-400">
+                <p className="text-xs text-[#5A6553]">
                   Total: {queues.length} terdaftar ({queues.filter((q) => q.status === 'WAITING').length} menunggu)
                 </p>
               </div>
@@ -493,7 +492,7 @@ export default function ReceptionPage() {
                 <select
                   value={polyFilter}
                   onChange={(e) => setPolyFilter(e.target.value as any)}
-                  className="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+                  className="px-3 py-1.5 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-xs text-[#253020] focus:outline-none focus:border-teal-500"
                 >
                   <option value="ALL">Semua Poli</option>
                   <option value="UMUM">Poli Umum</option>
@@ -504,7 +503,7 @@ export default function ReceptionPage() {
                 <select
                   value={statusFilter}
                   onChange={(e) => setStatusFilter(e.target.value as any)}
-                  className="px-3 py-1.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-teal-500"
+                  className="px-3 py-1.5 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-xs text-[#253020] focus:outline-none focus:border-teal-500"
                 >
                   <option value="ALL">Semua Status</option>
                   <option value="WAITING">Menunggu</option>
@@ -517,7 +516,7 @@ export default function ReceptionPage() {
 
             {/* Queue Cards List */}
             {filteredQueues.length === 0 ? (
-              <div className="py-16 text-center text-slate-500 flex flex-col items-center">
+              <div className="py-16 text-center text-[#6B7462] flex flex-col items-center">
                 <Users size={40} className="mb-2 opacity-30" />
                 <p className="text-sm font-semibold">Belum ada antrean untuk filter ini</p>
                 <p className="text-xs text-slate-600 mt-1">Daftarkan pasien melalui formulir di samping</p>
@@ -538,7 +537,7 @@ export default function ReceptionPage() {
                           ? 'bg-red-950/20 border-red-500/50 shadow-md shadow-red-500/5'
                           : isPharmacy
                           ? 'bg-amber-950/20 border-amber-500/50 shadow-md shadow-amber-500/5'
-                          : 'bg-slate-850 border-slate-800 hover:border-slate-700'
+                          : 'bg-slate-850 border-[#A0C878]/45 hover:border-[#A0C878]/50'
                       }`}
                     >
                       <div className="flex items-start gap-3.5 min-w-0">
@@ -547,7 +546,7 @@ export default function ReceptionPage() {
                           className={`w-14 h-14 rounded-2xl flex flex-col items-center justify-center shrink-0 font-mono font-bold ${
                             isIGD
                               ? 'bg-red-500/20 text-red-400 border border-red-500/40'
-                              : 'bg-teal-500/15 text-teal-300 border border-teal-500/30'
+                              : 'bg-[#A0C878]/15 text-teal-300 border border-teal-500/30'
                           }`}
                         >
                           <span className="text-xs uppercase leading-none">{item.queue_number.split('-')[0]}</span>
@@ -559,7 +558,7 @@ export default function ReceptionPage() {
                         {/* Patient & Clinic Details */}
                         <div className="min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <p className="text-sm font-bold text-white truncate">
+                            <p className="text-sm font-bold text-[#1C2418] truncate">
                               {item.patient?.full_name || 'Pasien Umum'}
                             </p>
                             {isIGD && (
@@ -568,17 +567,17 @@ export default function ReceptionPage() {
                                 IGD DARURAT
                               </span>
                             )}
-                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                            <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#DDEB9D]/55 text-[#374430] border border-[#A0C878]/50">
                               {item.patient?.medical_record_number || 'RM-BARU'}
                             </span>
                           </div>
 
-                          <p className="text-xs text-slate-400 mt-1 truncate max-w-sm">
+                          <p className="text-xs text-[#5A6553] mt-1 truncate max-w-sm">
                             {item.complaint}
                           </p>
 
-                          <div className="flex items-center gap-3 mt-2 text-[11px] text-slate-500">
-                            <span>Tujuan: <strong className="text-slate-300">{item.assigned_room}</strong></span>
+                          <div className="flex items-center gap-3 mt-2 text-[11px] text-[#6B7462]">
+                            <span>Tujuan: <strong className="text-[#374430]">{item.assigned_room}</strong></span>
                             <span>•</span>
                             <span>{new Date(item.created_at).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>
                           </div>
@@ -601,14 +600,14 @@ export default function ReceptionPage() {
                           <button
                             type="button"
                             onClick={() => handleOpenBilling(item)}
-                            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition-all"
+                            className="px-3 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-[#1C2418] shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition-all"
                           >
                             <CreditCard size={14} />
                             Bayar & Serahkan Obat
                           </button>
                         )}
                         {item.status === 'WAITING' && (
-                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                          <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-[#DDEB9D]/55 text-[#5A6553] border border-[#A0C878]/50">
                             MENUNGGU
                           </span>
                         )}
@@ -616,7 +615,7 @@ export default function ReceptionPage() {
                         <button
                           type="button"
                           onClick={() => setTicketModalData(item)}
-                          className="text-[11px] font-semibold text-slate-400 hover:text-teal-400 flex items-center gap-1 mt-1 transition-colors"
+                          className="text-[11px] font-semibold text-[#5A6553] hover:text-teal-400 flex items-center gap-1 mt-1 transition-colors"
                         >
                           <Printer size={12} />
                           Cetak Tiket
@@ -633,8 +632,8 @@ export default function ReceptionPage() {
 
       {/* ─── MODAL 1: THERMAL QUEUE TICKET (80mm RECEIPT PREVIEW) ─────────────── */}
       {ticketModalData && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-sm w-full shadow-2xl relative">
+        <div className="fixed inset-0 z-50 bg-[#FFFDF6] backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#FFFDF6] border border-[#A0C878]/45 rounded-3xl p-6 max-w-sm w-full shadow-2xl relative">
             <div className="flex items-center justify-between mb-4">
               <span className="text-xs font-bold uppercase tracking-wider text-teal-400 flex items-center gap-1.5">
                 <Receipt size={16} />
@@ -642,7 +641,7 @@ export default function ReceptionPage() {
               </span>
               <button
                 onClick={() => setTicketModalData(null)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg"
+                className="text-[#5A6553] hover:text-[#1C2418] p-1 rounded-lg"
               >
                 <X size={18} />
               </button>
@@ -692,7 +691,7 @@ export default function ReceptionPage() {
               <div className="flex items-center justify-center my-2 text-slate-700">
                 <QrCode size={48} className="opacity-80" />
               </div>
-              <p className="text-[10px] text-slate-500">Silakan menunggu nomor Anda dipanggil pada monitor display.</p>
+              <p className="text-[10px] text-[#6B7462]">Silakan menunggu nomor Anda dipanggil pada monitor display.</p>
             </div>
 
             {/* Print Buttons */}
@@ -700,7 +699,7 @@ export default function ReceptionPage() {
               <button
                 type="button"
                 onClick={() => window.print()}
-                className="flex-1 py-3 bg-teal-500 hover:bg-teal-400 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20"
+                className="flex-1 py-3 bg-[#A0C878] hover:bg-teal-400 text-[#1C2418] font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-teal-500/20"
               >
                 <Printer size={16} />
                 Cetak Tiket
@@ -708,7 +707,7 @@ export default function ReceptionPage() {
               <button
                 type="button"
                 onClick={() => setTicketModalData(null)}
-                className="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-sm"
+                className="px-4 py-3 bg-[#DDEB9D]/55 hover:bg-[#DDEB9D]/60 text-[#374430] font-semibold rounded-xl text-sm"
               >
                 Tutup
               </button>
@@ -719,24 +718,24 @@ export default function ReceptionPage() {
 
       {/* ─── MODAL 2: CASHIER & PHARMACY BILLING HANDOFF ────────────────────── */}
       {billingModalData && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 max-w-lg w-full shadow-2xl relative">
-            <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-800">
+        <div className="fixed inset-0 z-50 bg-[#FFFDF6] backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-[#FFFDF6] border border-[#A0C878]/45 rounded-3xl p-6 max-w-lg w-full shadow-2xl relative">
+            <div className="flex items-center justify-between mb-4 pb-3 border-b border-[#A0C878]/45">
               <div className="flex items-center gap-2 text-amber-400">
                 <Receipt size={20} />
-                <h3 className="font-bold text-base text-white">Kasir & Penyerahan Resep Obat</h3>
+                <h3 className="font-bold text-base text-[#1C2418]">Kasir & Penyerahan Resep Obat</h3>
               </div>
-              <button onClick={() => setBillingModalData(null)} className="text-slate-400 hover:text-white">
+              <button onClick={() => setBillingModalData(null)} className="text-[#5A6553] hover:text-[#1C2418]">
                 <X size={18} />
               </button>
             </div>
 
             <div className="space-y-4 text-xs">
               {/* Patient info */}
-              <div className="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700/60 flex justify-between items-center">
+              <div className="p-3.5 rounded-2xl bg-[#DDEB9D]/55 border border-[#A0C878]/50 flex justify-between items-center">
                 <div>
-                  <p className="font-bold text-sm text-white">{billingModalData.queue.patient?.full_name}</p>
-                  <p className="text-slate-400 text-[11px]">
+                  <p className="font-bold text-sm text-[#1C2418]">{billingModalData.queue.patient?.full_name}</p>
+                  <p className="text-[#5A6553] text-[11px]">
                     No. RM: {billingModalData.queue.patient?.medical_record_number} · Antrean: {billingModalData.queue.queue_number}
                   </p>
                 </div>
@@ -746,40 +745,40 @@ export default function ReceptionPage() {
               </div>
 
               {/* Doctor Medical Notes Preview */}
-              <div className="p-3.5 rounded-2xl bg-slate-800/40 border border-slate-700/50 space-y-2">
-                <p className="font-bold text-slate-300">Catatan Dokter ({billingModalData.record.doctor_name}):</p>
-                <p className="text-slate-400">
-                  <strong className="text-slate-200">Diagnosis:</strong> {billingModalData.record.diagnosis}
+              <div className="p-3.5 rounded-2xl bg-[#DDEB9D]/55 border border-[#A0C878]/50 space-y-2">
+                <p className="font-bold text-[#374430]">Catatan Dokter ({billingModalData.record.doctor_name}):</p>
+                <p className="text-[#5A6553]">
+                  <strong className="text-[#253020]">Diagnosis:</strong> {billingModalData.record.diagnosis}
                 </p>
-                <div className="bg-slate-900 p-2.5 rounded-xl border border-slate-800">
+                <div className="bg-[#FFFDF6] p-2.5 rounded-xl border border-[#A0C878]/45">
                   <p className="text-[11px] font-semibold text-teal-400 mb-1">Rincian Resep Obat:</p>
-                  <p className="text-slate-300 font-mono text-[11px] whitespace-pre-line">
+                  <p className="text-[#374430] font-mono text-[11px] whitespace-pre-line">
                     {billingModalData.record.prescription || 'Resep standar klinik'}
                   </p>
                 </div>
               </div>
 
               {/* Price Calculation */}
-              <div className="space-y-2 pt-2 border-t border-slate-800">
-                <div className="flex justify-between text-slate-400">
+              <div className="space-y-2 pt-2 border-t border-[#A0C878]/45">
+                <div className="flex justify-between text-[#5A6553]">
                   <span>Biaya Konsultasi Dokter:</span>
-                  <span className="font-mono text-slate-200">
+                  <span className="font-mono text-[#253020]">
                     Rp {Number(billingModalData.record.fee || 50000).toLocaleString('id-ID')}
                   </span>
                 </div>
-                <div className="flex justify-between items-center text-slate-400">
+                <div className="flex justify-between items-center text-[#5A6553]">
                   <span>Biaya Obat Farmasi:</span>
                   <div className="flex items-center gap-1.5">
-                    <span className="text-slate-500">Rp</span>
+                    <span className="text-[#6B7462]">Rp</span>
                     <input
                       type="number"
                       value={medicineFeeInput}
                       onChange={(e) => setMedicineFeeInput(Number(e.target.value) || 0)}
-                      className="w-28 px-2 py-1 bg-slate-800 border border-slate-700 rounded-lg text-right font-mono text-white text-xs focus:outline-none focus:border-teal-500"
+                      className="w-28 px-2 py-1 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-lg text-right font-mono text-[#1C2418] text-xs focus:outline-none focus:border-teal-500"
                     />
                   </div>
                 </div>
-                <div className="flex justify-between text-base font-bold text-white pt-2 border-t border-slate-700">
+                <div className="flex justify-between text-base font-bold text-[#1C2418] pt-2 border-t border-[#A0C878]/50">
                   <span>Total Tagihan:</span>
                   <span className="text-teal-400 font-mono">
                     Rp {(Number(billingModalData.record.fee || 50000) + Number(medicineFeeInput)).toLocaleString('id-ID')}
@@ -792,7 +791,7 @@ export default function ReceptionPage() {
                 <button
                   type="button"
                   onClick={handleFinalizeBilling}
-                  className="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20"
+                  className="flex-1 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-[#1C2418] font-bold rounded-xl text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20"
                 >
                   <CheckCircle2 size={16} />
                   Selesaikan Pembayaran & Cetak Struk
@@ -800,7 +799,7 @@ export default function ReceptionPage() {
                 <button
                   type="button"
                   onClick={() => setBillingModalData(null)}
-                  className="px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl text-sm"
+                  className="px-4 py-3 bg-[#DDEB9D]/55 hover:bg-[#DDEB9D]/60 text-[#374430] font-semibold rounded-xl text-sm"
                 >
                   Batal
                 </button>

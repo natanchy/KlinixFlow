@@ -30,7 +30,7 @@ export default function LoginPage() {
       pass: 'demo123',
       href: '/reception',
       icon: ClipboardList,
-      color: 'bg-teal-500/10 text-teal-400 border-teal-500/30',
+      color: 'bg-[#A0C878]/10 text-teal-400 border-teal-500/30',
     },
     {
       title: 'Dokter Poli Umum (Ruang 1)',
@@ -40,7 +40,7 @@ export default function LoginPage() {
       pass: 'demo123',
       href: '/doctor/1',
       icon: Stethoscope,
-      color: 'bg-sky-500/10 text-sky-400 border-sky-500/30',
+      color: 'bg-[#DDEB9D] text-[#2B421C] border-[#A0C878]/50',
     },
     {
       title: 'Dokter Poli Gigi (Ruang 2)',
@@ -50,7 +50,7 @@ export default function LoginPage() {
       pass: 'demo123',
       href: '/doctor/2',
       icon: Stethoscope,
-      color: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/30',
+      color: 'bg-[#DDEB9D] text-[#2B421C] border-[#A0C878]/50',
     },
     {
       title: 'Dokter IGD (Ruang 3)',
@@ -60,7 +60,7 @@ export default function LoginPage() {
       pass: 'demo123',
       href: '/doctor/3',
       icon: Zap,
-      color: 'bg-red-500/10 text-red-400 border-red-500/30',
+      color: 'bg-[#DDEB9D] text-[#2B421C] border-[#A0C878]/50',
     },
     {
       title: 'Display Ruang Tunggu TV',
@@ -70,7 +70,7 @@ export default function LoginPage() {
       pass: 'demo123',
       href: '/display',
       icon: Monitor,
-      color: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+      color: 'bg-[#DDEB9D] text-[#2B421C] border-[#A0C878]/50',
     },
     {
       title: 'Admin / Direktur Klinik',
@@ -80,7 +80,7 @@ export default function LoginPage() {
       pass: 'demo123',
       href: '/admin',
       icon: Shield,
-      color: 'bg-purple-500/10 text-purple-400 border-purple-500/30',
+      color: 'bg-[#DDEB9D] text-[#2B421C] border-[#A0C878]/50',
     },
   ];
 
@@ -108,57 +108,58 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col justify-center items-center p-4 selection:bg-teal-500 selection:text-white">
-      <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+    <div className="min-h-screen bg-[#FFFDF6] flex flex-col justify-center items-center p-4 selection:bg-[#A0C878] selection:text-[#1C2418]">
+      <div className="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Side: Auth Card */}
-        <div className="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-3xl p-8 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/10 blur-3xl pointer-events-none rounded-full" />
-
+        <div className="lg:col-span-5 bg-[#FFFDF6] border border-[#A0C878]/45 rounded-xl p-7">
           {/* Logo */}
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-teal-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-teal-500/20">
-              <Activity size={22} className="text-white" strokeWidth={2.5} />
+          <div className="flex items-center gap-2.5 mb-6">
+            <div className="w-8 h-8 rounded-md bg-[#A0C878] flex items-center justify-center">
+              <Activity size={18} className="text-[#1C2418]" strokeWidth={2.25} />
             </div>
-            <div>
-              <span className="font-extrabold text-xl text-white tracking-tight">Klinix</span>
-              <span className="font-extrabold text-xl bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">Flow</span>
-            </div>
+            <span className="font-semibold text-lg text-[#1C2418] tracking-tight">
+              KlinixFlow
+            </span>
           </div>
 
-          <h2 className="text-2xl font-bold text-white mb-1">Masuk ke Sistem</h2>
-          <p className="text-xs text-slate-400 mb-6">
+          <h2 className="text-2xl font-bold text-[#1C2418] mb-1">Masuk ke Sistem</h2>
+          <p className="text-xs text-[#5A6553] mb-6">
             Masukkan akun staf atau pilih akses cepat di samping.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+              <label htmlFor="login-username" className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-2">
                 Username Staf
               </label>
               <div className="relative">
-                <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                <User size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7462]" aria-hidden="true" />
                 <input
+                  id="login-username"
                   type="text"
+                  autoComplete="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="Username"
-                  className="w-full pl-10 pr-4 py-3 bg-slate-800/90 border border-slate-700 rounded-xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                  className="w-full pl-10 pr-4 py-3 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-[#1C2418] placeholder-slate-500 text-sm focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+              <label htmlFor="login-password" className="block text-xs font-semibold text-[#5A6553] uppercase tracking-wider mb-2">
                 Kata Sandi
               </label>
               <div className="relative">
-                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
+                <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#6B7462]" aria-hidden="true" />
                 <input
+                  id="login-password"
                   type="password"
+                  autoComplete="current-password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Password"
-                  className="w-full pl-10 pr-4 py-3 bg-slate-800/90 border border-slate-700 rounded-xl text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
+                  className="w-full pl-10 pr-4 py-3 bg-[#DDEB9D]/55 border border-[#A0C878]/50 rounded-xl text-[#1C2418] placeholder-slate-500 text-sm focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
                 />
               </div>
             </div>
@@ -166,15 +167,15 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-white font-bold rounded-xl transition-all shadow-lg shadow-teal-500/20 text-sm flex items-center justify-center gap-2"
+              className="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-[#1C2418] font-bold rounded-xl transition-all shadow-lg shadow-teal-500/20 text-sm flex items-center justify-center gap-2"
             >
               {isLoading ? 'Memverifikasi...' : 'Masuk Sekarang'}
               <ArrowRight size={16} />
             </button>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-slate-800 text-center">
-            <Link href="/" className="text-xs text-slate-400 hover:text-teal-400 transition-colors">
+          <div className="mt-6 pt-4 border-t border-[#A0C878]/45 text-center">
+            <Link href="/" className="text-xs text-[#5A6553] hover:text-teal-400 transition-colors">
               ← Kembali ke Beranda Portal
             </Link>
           </div>
@@ -183,10 +184,10 @@ export default function LoginPage() {
         {/* Right Side: Quick Access */}
         <div className="lg:col-span-7 space-y-4">
           <div>
-            <h3 className="text-xl font-bold text-white mb-1">
+            <h3 className="text-xl font-bold text-[#1C2418] mb-1">
               Akses Cepat
             </h3>
-            <p className="text-xs text-slate-400 mb-4">
+            <p className="text-xs text-[#5A6553] mb-4">
               Pilih bagian untuk langsung masuk:
             </p>
           </div>
@@ -199,16 +200,16 @@ export default function LoginPage() {
                   key={role.role}
                   type="button"
                   onClick={() => handleQuickLogin(role)}
-                  className="text-left p-4 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-slate-700 hover:bg-slate-850 hover:shadow-lg transition-all group flex items-start gap-3.5"
+                  className="text-left p-4 rounded-2xl bg-[#FFFDF6] border border-[#A0C878]/45 hover:border-[#A0C878]/50 hover:bg-slate-850 hover:shadow-lg transition-all group flex items-start gap-3.5"
                 >
                   <div className={`p-2.5 rounded-xl border ${role.color} shrink-0 mt-0.5`}>
                     <Icon size={18} />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-bold text-white group-hover:text-teal-400 transition-colors truncate">
+                    <p className="text-xs font-bold text-[#1C2418] group-hover:text-teal-400 transition-colors truncate">
                       {role.title}
                     </p>
-                    <p className="text-[11px] text-slate-400 mt-0.5 truncate">
+                    <p className="text-[11px] text-[#5A6553] mt-0.5 truncate">
                       {role.subtitle}
                     </p>
                   </div>
