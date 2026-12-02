@@ -17,17 +17,17 @@ export default function HomePage() {
   const roles = [
     {
       title: 'Pendaftaran & Kasir',
-      role: 'Receptionist / Front-Desk',
-      desc: 'Pendaftaran pasien, triase IGD/Reguler, cetak tiket thermal 80mm, pencarian No. RM, dan pembayaran farmasi.',
+      role: 'Petugas Resepsionis',
+      desc: 'Daftar pasien baru, cek antrean, dan proses pembayaran.',
       href: '/reception',
       icon: ClipboardList,
       color: 'from-teal-500/20 to-emerald-500/10 border-teal-500/30 text-teal-400',
-      badge: 'Front-Desk',
+      badge: 'Resepsionis',
     },
     {
       title: 'Ruang Dokter 1',
-      role: 'dr. Andi Saputra (Poli Umum)',
-      desc: 'Panggil antrean berikutnya, input rekam medis SOAP, peresepan obat, dan pengalihan ke kasir/farmasi.',
+      role: 'dr. Andi Saputra · Poli Umum',
+      desc: 'Panggil pasien, catat hasil pemeriksaan, dan buat resep.',
       href: '/doctor/1',
       icon: Stethoscope,
       color: 'from-sky-500/20 to-blue-500/10 border-sky-500/30 text-sky-400',
@@ -35,39 +35,39 @@ export default function HomePage() {
     },
     {
       title: 'Ruang Dokter 2',
-      role: 'drg. Siti Rahmawati (Poli Gigi)',
-      desc: 'Konsultasi gigi & mulut, diagnosa odontogram, tindakan medis, dan penerbitan resep obat.',
+      role: 'drg. Siti Rahmawati · Poli Gigi',
+      desc: 'Panggil pasien, catat pemeriksaan gigi, dan buat resep.',
       href: '/doctor/2',
       icon: Stethoscope,
       color: 'from-indigo-500/20 to-violet-500/10 border-indigo-500/30 text-indigo-400',
       badge: 'Poli Gigi',
     },
     {
-      title: 'Ruang Dokter 3 (IGD)',
-      role: 'dr. Budi Santoso (IGD)',
-      desc: 'Penanganan pasien darurat prioritas tinggi (Head of Queue), stabilisasi medis, dan tindakan cepat.',
+      title: 'Ruang Dokter 3',
+      role: 'dr. Budi Santoso · IGD',
+      desc: 'Penanganan cepat untuk pasien darurat.',
       href: '/doctor/3',
       icon: Zap,
       color: 'from-red-500/20 to-rose-500/10 border-red-500/30 text-red-400',
-      badge: 'Prioritas Darurat',
+      badge: 'IGD',
     },
     {
-      title: 'Display Ruang Tunggu TV',
-      role: 'Public TV Monitor (Full-Screen)',
-      desc: 'Tampilan antrean layar lebar high-contrast untuk TV ruang tunggu, audio voice panggilan Indonesia, running text.',
+      title: 'Layar Antrean TV',
+      role: 'Monitor Ruang Tunggu',
+      desc: 'Tampilan nomor antrean dan panggilan suara untuk ruang tunggu.',
       href: '/display',
       icon: Tv,
       color: 'from-amber-500/20 to-orange-500/10 border-amber-500/30 text-amber-400',
-      badge: 'TV Monitor',
+      badge: 'Layar TV',
     },
     {
-      title: 'Dashboard Eksekutif & Audit',
-      role: 'Admin / Direktur Klinik',
-      desc: 'Analitik harian pasien, rata-rata waktu tunggu, distribusi poli, pendapatan klinik, dan audit rekam medis.',
+      title: 'Laporan Klinik',
+      role: 'Admin',
+      desc: 'Ringkasan jumlah pasien, pendapatan, dan riwayat pemeriksaan.',
       href: '/admin',
       icon: Shield,
       color: 'from-purple-500/20 to-pink-500/10 border-purple-500/30 text-purple-400',
-      badge: 'Executive',
+      badge: 'Admin',
     },
   ];
 
@@ -84,9 +84,6 @@ export default function HomePage() {
               <span className="font-extrabold text-xl text-white tracking-tight">Klinix</span>
               <span className="font-extrabold text-xl bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">Flow</span>
             </div>
-            <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 ml-2">
-              Next.js 14 + Supabase Realtime
-            </span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -94,14 +91,14 @@ export default function HomePage() {
               href="/login"
               className="text-xs font-semibold px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors border border-slate-700"
             >
-              Sign In Screen
+              Masuk
             </Link>
             <Link
               href="/display"
               className="text-xs font-semibold px-4 py-2 rounded-xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-white shadow-md shadow-teal-500/20 transition-all flex items-center gap-1.5"
             >
               <Monitor size={14} />
-              Buka TV Display
+              Layar Antrean
             </Link>
           </div>
         </div>
@@ -109,19 +106,15 @@ export default function HomePage() {
 
       {/* Hero */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-12 flex-1 w-full">
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-xs text-slate-400 mb-5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            Sistem Manajemen Klinik & Antrean Terpadu Multi-Role
-          </div>
-          <h1 className="text-4xl sm:text-5xl font-black text-white tracking-tight mb-4">
-            Alur Pelayanan Pasien Cepat,{' '}
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-3">
+            Sistem Antrean{' '}
             <span className="bg-gradient-to-r from-teal-400 via-emerald-400 to-cyan-400 bg-clip-text text-transparent">
-              Cerdas & Real-time
+              Klinik Terpadu
             </span>
           </h1>
-          <p className="text-slate-400 text-base sm:text-lg leading-relaxed">
-            Menghubungkan meja resepsionis, ruang konsultasi dokter spesialis, kasir/farmasi, dan layar monitor TV ruang tunggu secara sinkron tanpa reload.
+          <p className="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Pilih menu sesuai peran Anda untuk memulai.
           </p>
         </div>
 
@@ -167,9 +160,8 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="border-t border-slate-800/80 py-6 bg-slate-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
-          <p>© 2026 KlinixFlow Hospital System · Next.js 14 App Router</p>
-          <p className="font-mono">PostgreSQL + Supabase Realtime + Triage Priority Engine</p>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-center text-xs text-slate-500">
+          <p>© 2026 KlinixFlow</p>
         </div>
       </footer>
     </div>

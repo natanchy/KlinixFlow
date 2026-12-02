@@ -127,7 +127,7 @@ export default function LoginPage() {
 
           <h2 className="text-2xl font-bold text-white mb-1">Masuk ke Sistem</h2>
           <p className="text-xs text-slate-400 mb-6">
-            Pilih peran demo di samping atau masukkan akun staf Anda.
+            Masukkan akun staf atau pilih akses cepat di samping.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -180,17 +180,14 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* Right Side: Quick Demo Role Switchers */}
+        {/* Right Side: Quick Access */}
         <div className="lg:col-span-7 space-y-4">
           <div>
-            <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20">
-              One-Click Quick Role Switchers
-            </span>
-            <h3 className="text-xl font-bold text-white mt-2 mb-1">
-              Pilih Peran untuk Pengujian Langsung
+            <h3 className="text-xl font-bold text-white mb-1">
+              Akses Cepat
             </h3>
             <p className="text-xs text-slate-400 mb-4">
-              Klik salah satu kartu di bawah untuk langsung berpindah akun dan membuka modul terkait secara instan:
+              Pilih bagian untuk langsung masuk:
             </p>
           </div>
 
