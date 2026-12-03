@@ -79,21 +79,21 @@ export default function DisplayTVPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between selection:bg-teal-500 overflow-hidden">
+    <div className="min-h-[100svh] bg-[#F7FAF9] text-[#023336] flex flex-col justify-between selection:bg-[#8AC39E] selection:text-[#023336] overflow-hidden">
       {/* ─── TOP BAR ──────────────────────────────────────────────────────────── */}
-      <header className="bg-slate-900 border-b border-slate-800 px-6 py-4 flex items-center justify-between shadow-xl">
-        <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-500 to-emerald-400 flex items-center justify-center shadow-lg shadow-teal-500/25">
-            <Activity size={28} className="text-white" strokeWidth={2.5} />
+      <header className="bg-white/90 backdrop-blur-md border-b border-[#023336]/10 px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-3.5">
+          <div className="w-10 h-10 rounded-xl bg-[#8AC39E] flex items-center justify-center">
+            <Activity size={22} className="text-[#023336]" strokeWidth={2.5} />
           </div>
           <div>
-            <h1 className="text-2xl font-black tracking-tight text-white flex items-center gap-2">
-              KLINIK KLINIXFLOW
-              <span className="text-xs px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-400 border border-teal-500/30 font-bold uppercase tracking-wider">
+            <h1 className="text-xl font-bold tracking-tight text-[#023336] flex items-center gap-2.5">
+              KlinixFlow
+              <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#8AC39E]/30 text-[#023336] border border-[#8AC39E]/50 font-semibold uppercase tracking-wider">
                 Monitor Antrean
               </span>
             </h1>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-[#023336]/65">
               Pelayanan Rawat Jalan Terpadu: Poli Umum · Poli Gigi · Instalasi Gawat Darurat
             </p>
           </div>
@@ -102,28 +102,28 @@ export default function DisplayTVPage() {
         {/* Live Date, Clock, & Controls */}
         <div className="flex items-center gap-5">
           <div className="text-right">
-            <p className="text-xs font-semibold text-teal-400 tracking-wide">{currentDate}</p>
-            <p className="text-2xl font-black font-mono text-white tracking-wider">{currentTime}</p>
+            <p className="text-xs font-semibold text-[#3C89AA] tracking-wide">{currentDate}</p>
+            <p className="text-2xl font-bold font-mono tabular-nums text-[#023336] tracking-wider">{currentTime}</p>
           </div>
 
-          <div className="flex items-center gap-2 border-l border-slate-800 pl-4">
+          <div className="flex items-center gap-2 border-l border-[#023336]/10 pl-4">
             <button
               onClick={() => setAudioEnabled(!audioEnabled)}
-              className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
+              className="p-2.5 rounded-full bg-[#F7FAF9] hover:bg-[#8AC39E]/25 text-[#023336] border border-[#023336]/15 transition-colors"
               title={audioEnabled ? 'Matikan Suara Panggilan' : 'Aktifkan Suara Panggilan'}
             >
-              {audioEnabled ? <Volume2 size={18} className="text-teal-400" /> : <VolumeX size={18} className="text-red-400" />}
+              {audioEnabled ? <Volume2 size={18} className="text-[#3C89AA]" /> : <VolumeX size={18} className="text-[#023336]/45" />}
             </button>
             <button
               onClick={toggleFullScreen}
-              className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors"
+              className="p-2.5 rounded-full bg-[#F7FAF9] hover:bg-[#8AC39E]/25 text-[#023336] border border-[#023336]/15 transition-colors"
               title="Layar Penuh (Full Screen)"
             >
               <Maximize2 size={18} />
             </button>
             <Link
               href="/reception"
-              className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs font-semibold border border-slate-700"
+              className="px-4 py-2 rounded-full bg-[#023336] hover:bg-[#3C89AA] text-white text-xs font-semibold transition-colors"
             >
               Resepsionis
             </Link>
@@ -136,40 +136,54 @@ export default function DisplayTVPage() {
         {/* Left: Giant Call Board (7 Cols) */}
         <div className="lg:col-span-7 flex flex-col justify-between gap-6">
           {/* Active Call Hero Card */}
-          <div className="flex-1 bg-gradient-to-br from-slate-900 to-slate-950 border-2 border-teal-500/40 rounded-3xl p-8 flex flex-col justify-center items-center text-center shadow-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-teal-500/10 blur-[100px] pointer-events-none rounded-full" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald-500/10 blur-[100px] pointer-events-none rounded-full" />
+          <div
+            className="flex-1 rounded-3xl p-8 flex flex-col justify-center items-center text-center shadow-[0_24px_54px_-18px_rgba(2,51,54,0.38)] relative overflow-hidden text-white"
+            style={{
+              background:
+                'linear-gradient(145deg, #023336 0%, #1F6072 54%, #3C89AA 100%)',
+            }}
+          >
+            <div
+              className="absolute inset-0 pointer-events-none opacity-40"
+              style={{
+                background:
+                  'radial-gradient(circle at 82% 20%, rgba(138, 195, 158, 0.45), transparent 48%)',
+              }}
+            />
 
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-500/15 border border-teal-500/30 text-teal-400 text-xs font-bold uppercase tracking-widest mb-4">
-              <span className="w-2.5 h-2.5 rounded-full bg-teal-400 animate-ping" />
+            <div className="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-[#8AC39E] text-xs font-semibold uppercase tracking-widest mb-5">
+              <span className="w-2 h-2 rounded-full bg-[#8AC39E]" />
               Panggilan Pasien Terkini
             </div>
 
             {currentlyCalledQueue ? (
-              <div className="space-y-4 max-w-lg">
-                <p className="text-8xl sm:text-9xl font-black font-mono tracking-tighter text-white drop-shadow-[0_0_35px_rgba(20,184,166,0.35)] animate-pulse">
+              <div className="relative z-10 space-y-4 max-w-lg">
+                <p className="text-8xl sm:text-9xl font-black font-mono tabular-nums tracking-tighter text-white">
                   {currentlyCalledQueue.queue_number}
                 </p>
 
                 <div className="space-y-1">
-                  <h2 className="text-3xl font-extrabold text-teal-300 tracking-tight">
+                  <h2 className="text-3xl font-bold text-[#8AC39E] tracking-tight">
                     {currentlyCalledQueue.patient?.full_name || 'Pasien Rawat Jalan'}
                   </h2>
-                  <p className="text-sm font-semibold text-slate-400">
-                    No. Rekam Medis: <strong className="text-slate-200">{currentlyCalledQueue.patient?.medical_record_number || 'RM-BARU'}</strong>
+                  <p className="text-sm font-medium text-white/75">
+                    No. Rekam Medis:{' '}
+                    <strong className="text-white font-mono">
+                      {currentlyCalledQueue.patient?.medical_record_number || 'RM-BARU'}
+                    </strong>
                   </p>
                 </div>
 
-                <div className="inline-flex items-center gap-3 px-6 py-3 rounded-2xl bg-teal-500 text-slate-950 font-black text-xl shadow-xl shadow-teal-500/30 mt-4">
-                  <Stethoscope size={24} />
+                <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-[#8AC39E] text-[#023336] font-bold text-lg shadow-lg mt-4">
+                  <Stethoscope size={22} />
                   MENUJU KE: {currentlyCalledQueue.assigned_room?.toUpperCase()}
                 </div>
               </div>
             ) : (
-              <div className="space-y-3 py-16 text-slate-500">
-                <Users size={64} className="mx-auto opacity-30" />
-                <p className="text-2xl font-bold text-slate-400">Menunggu Panggilan Dokter...</p>
-                <p className="text-sm text-slate-500">
+              <div className="relative z-10 space-y-3 py-16">
+                <Users size={56} className="mx-auto text-[#8AC39E]/45" />
+                <p className="text-2xl font-bold text-white">Menunggu Panggilan Dokter...</p>
+                <p className="text-sm text-white/70">
                   Silakan perhatikan nomor antrean pada tiket fisik Anda.
                 </p>
               </div>
@@ -189,34 +203,34 @@ export default function DisplayTVPage() {
                   key={room.id}
                   className={`p-5 rounded-2xl border transition-all ${
                     isIGD
-                      ? 'bg-red-950/20 border-red-500/40'
-                      : 'bg-slate-900 border-slate-800'
+                      ? 'bg-red-50 border-red-200'
+                      : 'bg-white border-[#023336]/10 shadow-sm'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-white">{room.room_number}</span>
+                    <span className="text-xs font-bold text-[#023336]">{room.room_number}</span>
                     <span
                       className={`w-2 h-2 rounded-full ${
-                        activeQ ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'
+                        activeQ ? 'bg-[#3C89AA] animate-pulse' : 'bg-[#8AC39E]'
                       }`}
                     />
                   </div>
-                  <p className="text-[11px] font-semibold text-teal-400 truncate mb-3">
+                  <p className="text-[11px] font-semibold text-[#3C89AA] truncate mb-3">
                     {room.polyclinic ? getPolyclinicLabel(room.polyclinic) : ''}
                   </p>
 
                   {activeQ ? (
                     <div>
-                      <p className="text-2xl font-black font-mono text-white">{activeQ.queue_number}</p>
-                      <p className="text-xs text-slate-300 truncate mt-0.5">{activeQ.patient?.full_name}</p>
-                      <span className="inline-block mt-2 text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                      <p className="text-2xl font-bold font-mono tabular-nums text-[#023336]">{activeQ.queue_number}</p>
+                      <p className="text-xs text-[#023336]/75 truncate mt-0.5">{activeQ.patient?.full_name}</p>
+                      <span className="inline-block mt-2 text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-red-600 text-white">
                         SEDANG DIPERIKSA
                       </span>
                     </div>
                   ) : (
                     <div className="py-2">
-                      <p className="text-sm font-bold text-emerald-400">Tersedia</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">Siap menerima pasien</p>
+                      <p className="text-sm font-bold text-[#023336]">Tersedia</p>
+                      <p className="text-[11px] text-[#023336]/60 mt-0.5">Siap menerima pasien</p>
                     </div>
                   )}
                 </div>
@@ -226,24 +240,24 @@ export default function DisplayTVPage() {
         </div>
 
         {/* Right: Upcoming Queues Drawer (5 Cols) */}
-        <div className="lg:col-span-5 flex flex-col justify-between bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl">
+        <div className="lg:col-span-5 flex flex-col justify-between bg-white border border-[#023336]/10 rounded-3xl p-6 shadow-sm">
           <div>
-            <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-800">
+            <div className="flex items-center justify-between mb-5 pb-3.5 border-b border-[#023336]/10">
               <div className="flex items-center gap-2">
-                <Clock size={18} className="text-teal-400" />
-                <h3 className="text-base font-bold text-white">Antrean Berikutnya (Segera Bersiap)</h3>
+                <Clock size={18} className="text-[#3C89AA]" />
+                <h3 className="text-base font-bold text-[#023336]">Antrean Berikutnya (Segera Bersiap)</h3>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-800 text-teal-400 border border-slate-700">
+              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#8AC39E]/30 text-[#023336]">
                 {waitingQueues.length} Menunggu
               </span>
             </div>
 
             {/* List */}
             {waitingQueues.length === 0 ? (
-              <div className="py-24 text-center text-slate-500">
-                <Users size={48} className="mx-auto mb-2 opacity-30" />
-                <p className="text-sm font-semibold">Semua antrean telah terlayani</p>
-                <p className="text-xs text-slate-600 mt-1">Tidak ada pasien yang sedang menunggu saat ini.</p>
+              <div className="py-24 text-center text-[#023336]/55">
+                <Users size={48} className="mx-auto mb-2.5 text-[#3C89AA]/45" />
+                <p className="text-sm font-semibold text-[#023336]">Semua antrean telah terlayani</p>
+                <p className="text-xs text-[#023336]/60 mt-1">Tidak ada pasien yang sedang menunggu saat ini.</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -254,28 +268,28 @@ export default function DisplayTVPage() {
                       key={item.id}
                       className={`p-3.5 rounded-2xl border flex items-center justify-between transition-all ${
                         isIGD
-                          ? 'bg-red-950/30 border-red-500/50'
-                          : 'bg-slate-850 border-slate-800'
+                          ? 'bg-red-50 border-red-200'
+                          : 'bg-[#F7FAF9] border-[#023336]/10'
                       }`}
                     >
                       <div className="flex items-center gap-3.5">
-                        <span className="text-xs font-mono font-bold text-slate-500 w-5">
+                        <span className="text-xs font-mono font-bold text-[#3C89AA] w-5">
                           #{index + 1}
                         </span>
                         <div
-                          className={`w-12 h-12 rounded-xl flex items-center justify-center font-mono font-bold text-sm ${
+                          className={`min-w-[4.25rem] px-2.5 h-11 rounded-xl flex items-center justify-center font-mono font-bold text-xs whitespace-nowrap shrink-0 ${
                             isIGD
-                              ? 'bg-red-500/20 text-red-300 border border-red-500/40'
-                              : 'bg-teal-500/15 text-teal-300 border border-teal-500/30'
+                              ? 'bg-red-600 text-white'
+                              : 'bg-[#3C89AA]/15 text-[#023336]'
                           }`}
                         >
                           {item.queue_number}
                         </div>
                         <div>
-                          <p className="text-sm font-bold text-white truncate max-w-[180px]">
+                          <p className="text-sm font-bold text-[#023336] truncate max-w-[180px]">
                             {item.patient?.full_name}
                           </p>
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-[11px] text-[#023336]/65">
                             {item.assigned_room}
                           </p>
                         </div>
@@ -283,12 +297,12 @@ export default function DisplayTVPage() {
 
                       <div className="text-right">
                         {isIGD ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/30 animate-pulse">
-                            <Zap size={10} className="fill-red-400" />
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2.5 py-1 rounded-full bg-red-600 text-white">
+                            <Zap size={10} className="fill-[#8AC39E]" />
                             DARURAT
                           </span>
                         ) : (
-                          <span className="text-[11px] text-slate-400 font-mono">
+                          <span className="text-[11px] text-[#3C89AA] font-mono font-medium">
                             Est: ~{item.estimated_wait_time || 15}m
                           </span>
                         )}
@@ -301,12 +315,12 @@ export default function DisplayTVPage() {
           </div>
 
           {/* Clinic Health Info Tip */}
-          <div className="mt-6 p-4 rounded-2xl bg-teal-950/30 border border-teal-500/20 text-xs text-slate-300">
-            <p className="font-bold text-teal-300 mb-1 flex items-center gap-1.5">
-              <Activity size={14} />
-              Tips Pasien & Keluarga:
+          <div className="mt-6 p-4 rounded-2xl bg-[#F7FAF9] border border-[#023336]/10 text-xs text-[#023336]">
+            <p className="font-bold text-[#023336] mb-1 flex items-center gap-1.5">
+              <Activity size={14} className="text-[#3C89AA]" />
+              Tips Pasien &amp; Keluarga:
             </p>
-            <p className="text-slate-400 leading-relaxed text-[11px]">
+            <p className="text-[#023336]/70 leading-relaxed text-[11px]">
               Harap tetap berada di area ruang tunggu. Panggilan suara akan mengumumkan nama dan nomor tiket Anda secara otomatis.
             </p>
           </div>
@@ -314,13 +328,13 @@ export default function DisplayTVPage() {
       </main>
 
       {/* ─── BOTTOM TICKER / RUNNING TEXT ANNOUNCEMENT ────────────────────────── */}
-      <footer className="bg-slate-900 border-t border-slate-800 px-6 py-3 flex items-center gap-4 text-xs">
-        <span className="px-3 py-1 rounded-lg bg-teal-500 text-slate-950 font-bold uppercase tracking-wider shrink-0">
+      <footer className="bg-[#023336] text-white px-6 py-3 flex items-center gap-4 text-xs">
+        <span className="px-3 py-1 rounded-full bg-[#8AC39E] text-[#023336] font-bold uppercase tracking-wider shrink-0">
           INFORMASI KLINIK
         </span>
         <div className="overflow-hidden whitespace-nowrap w-full">
-          <p className="inline-block animate-[marquee_25s_linear_infinite] text-slate-300">
-            🏥 Selamat datang di Klinik Pratama KlinixFlow • Jam Pelayanan Poliklinik: Senin - Sabtu 08.00 s/d 21.00 WIB • Layanan IGD & Ambulans Siaga 24 Jam: Hubungi Hotline (021) 555-8900 • Selalu gunakan masker apabila Anda mengalami batuk atau flu • Terima kasih atas kesabaran Anda menunggu giliran pemeriksaan.
+          <p className="inline-block animate-[marquee_25s_linear_infinite] text-white/90">
+            Selamat datang di Klinik Pratama KlinixFlow · Jam Pelayanan Poliklinik: Senin - Sabtu 08.00 s/d 21.00 WIB · Layanan IGD &amp; Ambulans Siaga 24 Jam: Hubungi Hotline (021) 555-8900 · Selalu gunakan masker apabila Anda mengalami batuk atau flu · Terima kasih atas kesabaran Anda menunggu giliran pemeriksaan.
           </p>
         </div>
       </footer>
